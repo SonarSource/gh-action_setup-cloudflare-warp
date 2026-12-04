@@ -87,7 +87,7 @@ install_warp_cli() {
   local pkg_url="https://1111-releases.cloudflareclient.com/mac/Cloudflare_WARP_${VERSION}.pkg"
   local pkg_file="/tmp/Cloudflare_WARP.pkg"
 
-  curl -sSL "$pkg_url" -o "$pkg_file"
+  curl --proto "=https" -sSL "$pkg_url" -o "$pkg_file"
   sudo installer -pkg "$pkg_file" -target /
   rm -f "$pkg_file"
 }
